@@ -1,29 +1,23 @@
+# ViTPoultry Studio — Deployment ke Streamlit Community Cloud
 
-# Deployment ke Streamlit Community Cloud
+## File Utama Deployment
+Streamlit Community Cloud diarahkan ke file `streamlit_app.py` pada root repository (`https://vitpoultry-flower.streamlit.app/`).
 
-## File utama deployment
-Streamlit Community Cloud harus diarahkan ke file `streamlit_app.py` pada root repository.
+## Fitur & Pembaruan Sistem (v2.0)
+1. **Simulasi & Benchmark Federated Learning (`fl_engine.py` + `flwr`):**
+   - Mendukung 3 strategi agregasi nyata berbasis optimasi gradien: **FedAvg**, **FedProx** (regularisasi proksimal $\mu$ untuk data Non-IID), dan **FedAdam** (server adaptive momentum).
+   - Partisi data **IID** dan **Non-IID Dirichlet ($\text{Dir}(\alpha)$)** untuk 2–10 peternakan mitra.
+   - Dukungan **Gaussian Differential Privacy (DP)** dengan *gradient clipping* ($C$), *noise multiplier* ($\sigma$), dan estimasi anggaran privasi $(\epsilon, \delta)$.
+   - Serialisasi parameter via `flwr.common.ndarrays_to_parameters` & `parameters_to_ndarrays`.
+   - Mode **Benchmark Multi-Strategi** untuk membandingkan kurva konvergensi FedAvg vs FedProx vs FedAdam secara langsung.
+2. **Evaluasi Metrik Lengkap:**
+   - Accuracy, Precision, Recall (Sensitivity), Specificity, F1-Score, ROC-AUC, Binary Cross-Entropy Loss, Confusion Matrix, Client Drift $\|\Delta w\|$, dan efisiensi komunikasi (KB).
+3. **Deteksi Kesehatan Unggas & Peta Atensi ViT 14×14:**
+   - Analisis 4 sampel gambar feses unggas (`web_app/static/sample_images/`) atau unggahan foto JPG/PNG menggunakan bobot hasil pelatihan FL + penanda morfologi feses, lengkap dengan heatmap 14×14 patch dan riwayat inspeksi.
+4. **Kerangka Matematis & 9 Diagram Arsitektur:**
+   - Persamaan matematis formal dan penampil interaktif 9 diagram rekayasa (`diagrams/`).
 
-## Isi aplikasi
-Dashboard ini menyediakan:
-- Ringkasan arsitektur 1 server dan beberapa client.
-- Simulasi round federasi.
-- Agregasi parameter menggunakan weighted Federated Averaging (FedAvg).
-- Grafik akurasi/loss simulasi dan tabel log client.
-- Unduhan log client dalam format CSV.
-
-**Penting:** metrik akurasi dan loss di dashboard deployment ini adalah metrik ilustratif untuk simulasi alur FedAvg. Dashboard ini tidak mengklaim telah menjalankan training ViT penuh pada dataset unggas. Kode Flower asli (`vitpoultry/`, `client_app.py`, `server_app.py`, `task.py`) tetap disertakan dalam repository.
-
-## Langkah publikasi
-1. Ekstrak ZIP project.
-2. Buat repository baru di GitHub, misalnya `vitpoultry-streamlit`.
-3. Upload seluruh isi folder project ke root repository (jangan upload folder ZIP-nya).
-4. Buka https://share.streamlit.io/ dan login dengan GitHub.
-5. Pilih **Create app**.
-6. Pilih repository `vitpoultry-streamlit`, branch `main`, dan file utama `streamlit_app.py`.
-7. Klik **Deploy**. Tunggu instalasi dependensi dan proses build selesai.
-8. Salin URL publik `https://....streamlit.app` untuk dikumpulkan.
-
-## Catatan dependensi
-`requirements.txt` disiapkan khusus untuk dashboard Streamlit Cloud agar proses deployment lebih ringan.
-`requirements-full.txt` menyimpan daftar dependensi aplikasi lokal sebelumnya. Untuk menjalankan training ViT/PyTorch penuh atau aplikasi lokal lama, gunakan dependensi lengkap dan ikuti dokumentasi project.
+## Langkah Publikasi / Update ke Streamlit Cloud
+1. Ekstrak file ZIP project atau *push* seluruh perubahan ke repository GitHub terhubung (`vitpoultry-streamlit`).
+2. Pastikan branch `main` dan **Main file path** adalah `streamlit_app.py`.
+3. Streamlit Community Cloud (`https://share.streamlit.io/`) akan otomatis membangun ulang aplikasi menggunakan `requirements.txt`.
